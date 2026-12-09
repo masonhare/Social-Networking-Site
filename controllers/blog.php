@@ -6,7 +6,7 @@
 // post comment on blog (with daily limit enforcement and one comment per blog)
 
 session_start();
-require '../db_connect.php';
+require __DIR__ . '/../db_connect.php';
 
 //* keep login check in case backend accessed directly
 if (!isset($_SESSION['username'])) { // not logged in

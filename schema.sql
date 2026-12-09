@@ -59,22 +59,19 @@ CREATE TABLE IF NOT EXISTS Followers (
         follower_username,
         followed_username
     ), -- composite primary key to avoid duplicate follows
+    INDEX idx_follower (follower_username),
+    INDEX idx_followed (followed_username),
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, -- when the the follow happened
     FOREIGN KEY (follower_username) REFERENCES Users (username) ON DELETE CASCADE, -- if user deleted, delete their followers too
     FOREIGN KEY (followed_username) REFERENCES Users (username) ON DELETE CASCADE -- if user deleted, delete their follows too
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
-
--- Index for quickly finding who a user follows
-CREATE INDEX idx_follower ON Followers (follower_username);
--- Index for quickly finding who follows a given user
-CREATE INDEX idx_followed ON Followers (followed_username);
 
 -- ========== TRIGGERS ==========
 
 -- delete tags from tags table that are no longer linked to any blog
 DELIMITER $$
 
-CREATE TRIGGER trg_after_delete_blog
+CREATE TRIGGER IF NOT EXISTS trg_after_delete_blog
 AFTER DELETE ON Blogs
 FOR EACH ROW
 BEGIN
@@ -92,7 +89,7 @@ DELIMITER ;
 -- limit 2 blogs per user per day
 DELIMITER $$
 
-CREATE TRIGGER trg_before_insert_blog
+CREATE TRIGGER IF NOT EXISTS trg_before_insert_blog
 BEFORE INSERT ON Blogs -- this trigger fires before a new blog is inserted
 FOR EACH ROW
 BEGIN
@@ -111,7 +108,7 @@ DELIMITER ;
 -- comments constraints
 DELIMITER $$
 
-CREATE TRIGGER trg_before_insert_comment
+CREATE TRIGGER IF NOT EXISTS trg_before_insert_comment
 BEFORE INSERT ON Comments
 FOR EACH ROW
 BEGIN

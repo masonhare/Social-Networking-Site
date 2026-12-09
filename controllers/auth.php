@@ -6,7 +6,7 @@
 // logout
 
 session_start();
-require '../db_connect.php';
+require __DIR__ . '/../db_connect.php';
 
 //* Initialize login throttling
 if (!isset($_SESSION['login_attempts'])) {

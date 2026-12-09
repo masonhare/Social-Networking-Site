@@ -5,7 +5,7 @@
 // post comment on blog
 
 session_start();
-require '../db_connect.php';
+require __DIR__ . '/../db_connect.php';
 
 if (!isset($_SESSION['username'])) { // not logged in
     header("Location: ../controllers/index.php?action=login");

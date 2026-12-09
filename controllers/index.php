@@ -6,7 +6,7 @@
 
 
 session_start();
-require '../db_connect.php';
+require __DIR__ . '/../db_connect.php';
 
 // go to login page directly if not logged in
 if (!isset($_SESSION['username'])) {
@@ -97,6 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     //* Home page controller
     if (($_GET['action'] ?? '') === 'home') {
         $search_tag = $_SESSION['search_tag'] ?? ""; // retain search tag if any
+        $search_results = [];
 
         // Clear previous search results
         if ($search_tag !== "") { // if search tag provided

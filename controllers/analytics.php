@@ -1,7 +1,7 @@
 <?php
 // controllers/analytics.php
 session_start();
-require '../db_connect.php';
+require __DIR__ . '/../db_connect.php';
 
 // redirect if not logged in
 if (!isset($_SESSION['username'])) {

@@ -1,7 +1,7 @@
 <?php
 // views/home.php
 session_start();
-require '../db_connect.php';
+require __DIR__ . '/../db_connect.php';
 
 // redirect if not logged in
 if (!isset($_SESSION['username'])) {
@@ -257,7 +257,8 @@ unset(
                 <h4>Users with Most Blogs on <?php echo htmlspecialchars($selected_date); ?>:</h4>
                 <ul>
                     <?php foreach ($most_blogs_users as $user): ?>
-                        <li><?php echo htmlspecialchars($user['username']); ?> (<?php echo (int) $user['blog_count']; ?> blogs)</li>
+                        <?php $blogCount = (int) $user['blog_count']; ?>
+                        <li><?php echo htmlspecialchars($user['username']); ?> (<?php echo $blogCount; ?> <?php echo $blogCount === 1 ? 'blog' : 'blogs'; ?>)</li>
                     <?php endforeach; ?>
                 </ul>
             <?php else: ?>
